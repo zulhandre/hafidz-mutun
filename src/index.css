@@ -1,0 +1,279 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-outer: #EFEBF7;
+    --bg-canvas: #F7F7FA;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F1F1F6;
+    --ink-primary: #18191F;
+    --ink-secondary: #4A4D5A;
+    --ink-muted: #5A5D6B;
+    --border-soft: #E5E6EE;
+
+    --pastel-sage-bg: #D2E5E2;
+    --pastel-sage-ink: #1F5B52;
+    --pastel-sage-pill: #B7D6D1;
+
+    --pastel-lavender-bg: #DDD2F3;
+    --pastel-lavender-ink: #4A3586;
+    --pastel-lavender-pill: #B29CE8;
+
+    --pastel-butter-bg: #FDE8A7;
+    --pastel-butter-ink: #7A580B;
+    --pastel-butter-pill: #F7D46B;
+
+    --pastel-periwinkle-bg: #D2DEF3;
+    --pastel-periwinkle-ink: #2C4A82;
+    --pastel-periwinkle-pill: #AECCF5;
+
+    --stripe-a: rgba(255, 255, 255, 0.72);
+    --stripe-b: rgba(24, 25, 31, 0.055);
+    --shadow-float: 0 12px 32px -6px rgba(24, 25, 31, 0.12);
+    --focus-ring: #4A3586;
+    --kutaib-paper: #FCFBF7;
+    --kutaib-rule: #E4DEC9;
+    --kutaib-rubric: #C21258;
+    --anki-again-bg: #FEE2E2;
+    --anki-again-ink: #991B1B;
+  }
+
+  .dark {
+    --bg-outer: #0B0B10;
+    --bg-canvas: #121218;
+    --bg-surface: #1C1D26;
+    --bg-subtle: #252634;
+    --ink-primary: #F5F5FA;
+    --ink-secondary: #B4B7C8;
+    --ink-muted: #9598AC;
+    --border-soft: #2A2C3B;
+
+    --pastel-sage-bg: #1D2E2C;
+    --pastel-sage-ink: #8CD3C7;
+    --pastel-sage-pill: #284541;
+
+    --pastel-lavender-bg: #262138;
+    --pastel-lavender-ink: #C9B6FA;
+    --pastel-lavender-pill: #3E3460;
+
+    --pastel-butter-bg: #302918;
+    --pastel-butter-ink: #F7D97E;
+    --pastel-butter-pill: #4A3E20;
+
+    --pastel-periwinkle-bg: #1D2638;
+    --pastel-periwinkle-ink: #9EC0FA;
+    --pastel-periwinkle-pill: #2D3D5C;
+
+    --stripe-a: rgba(255, 255, 255, 0.04);
+    --stripe-b: rgba(255, 255, 255, 0.09);
+    --shadow-float: 0 14px 36px -6px rgba(0, 0, 0, 0.55);
+    --focus-ring: #C9B6FA;
+    --kutaib-paper: #171821;
+    --kutaib-rule: #2A2C3B;
+    --kutaib-rubric: #F472B6;
+    --anki-again-bg: #3B1820;
+    --anki-again-ink: #FDA4AF;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-outer);
+    color: var(--ink-primary);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-outer);
+    color: var(--ink-primary);
+    overscroll-behavior-y: none;
+  }
+
+  a[href],
+  button:not(:disabled),
+  select:not(:disabled),
+  summary,
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]),
+  input[type="range"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  a[href]:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.app-shell {
+  background-color: var(--bg-canvas);
+  min-height: 100dvh;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+}
+
+.font-arabic {
+  font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif;
+  letter-spacing: 0;
+  word-spacing: 0.08em;
+  font-feature-settings: "kern" 1, "liga" 1, "mark" 1, "mkmk" 1;
+}
+
+.kutaib-page {
+  container-type: inline-size;
+  background-color: var(--kutaib-paper);
+  border: 1px solid var(--kutaib-rule);
+}
+
+.pb-safe {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.pb-safe-dock {
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+}
+
+.theme-sage {
+  background-color: var(--pastel-sage-bg);
+  color: var(--ink-primary);
+}
+.theme-sage-accent {
+  color: var(--pastel-sage-ink);
+}
+
+.theme-lavender {
+  background-color: var(--pastel-lavender-bg);
+  color: var(--ink-primary);
+}
+.theme-lavender-accent {
+  color: var(--pastel-lavender-ink);
+}
+
+.theme-butter {
+  background-color: var(--pastel-butter-bg);
+  color: var(--ink-primary);
+}
+.theme-butter-accent {
+  color: var(--pastel-butter-ink);
+}
+
+.theme-periwinkle {
+  background-color: var(--pastel-periwinkle-bg);
+  color: var(--ink-primary);
+}
+.theme-periwinkle-accent {
+  color: var(--pastel-periwinkle-ink);
+}
+
+.theme-again {
+  background-color: var(--anki-again-bg);
+  color: var(--anki-again-ink);
+}
+
+.kutaib-rubric {
+  color: var(--kutaib-rubric);
+}
+
+.word-hidden {
+  filter: blur(7px);
+  opacity: 0.55;
+  user-select: none;
+  transition: filter 180ms ease, opacity 180ms ease, background-color 180ms ease;
+}
+
+.word-revealed {
+  filter: blur(0px);
+  opacity: 1;
+  transition: filter 180ms ease, opacity 180ms ease, background-color 180ms ease;
+}
+
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-backdrop {
+  animation: backdropFadeIn 180ms ease-out forwards;
+}
+
+input[type='range'].audio-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  min-height: 44px;
+}
+
+input[type='range'].audio-scrubber::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+}
+
+input[type='range'].audio-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--ink-primary);
+  margin-top: -5px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
